@@ -160,6 +160,28 @@
     "images": []
   },
   {
+    "slug": "la-lettura",
+    "title": "Gira, gira, gira. Il disco non si ferma più",
+    "short": "Il disco non si ferma più",
+    "category": "Creative Design",
+    "kind": "Comics · La Lettura, Corriere della Sera",
+    "cover": "la-lettura-01.webp",
+    "description": "A two-page comic tracing the history of recorded sound, from Edison’s phonograph to streaming and the return of vinyl. Published in La Lettura, Corriere della Sera, on 1 November 2026.",
+    "note": "By Folco Soffietti and Massimiano Bucchi. La Lettura, 1 November 2026, pp. 58–59. Original publication in Italian.",
+    "images": [
+      [
+        "la-lettura-01.webp",
+        "Gira, gira, gira. Il disco non si ferma più — La Lettura, page 58.",
+        "wide"
+      ],
+      [
+        "la-lettura-02.webp",
+        "La Lettura, page 59 — the story continues.",
+        "wide"
+      ]
+    ]
+  },
+  {
     "slug": "tortelli-spaziali",
     "title": "L’eternità dei tortelli spaziali",
     "short": "Eternal Spatial Tortelli",
