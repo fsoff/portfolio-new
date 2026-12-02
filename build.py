@@ -41,7 +41,10 @@ for n,p in enumerate(projects):
  for i,item in enumerate(p['images']):
   file,cap=item[:2];cl=item[2] if len(item)>2 else ''
   content+=f'<figure class="{cl}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="{"eager" if i==0 else "lazy"}"></button><figcaption>{esc(cap)}</figcaption></figure>'
- if 'video'in p:content+=f'<figure class="wide"><video class="project-video" controls playsinline preload="none" poster="/assets/film-poster.webp" aria-label="Drawing in motion"><source src="{A(p["video"])}" type="video/mp4">Your browser does not support video. <a href="{A(p["video"])}">Open the film</a>.</video><figcaption>{esc(p.get('videoCaption', 'Drawing in motion.'))}</figcaption></figure>'
+ videos=p.get('videos',[])
+ if 'video' in p:videos=[{'file':p['video'],'poster':'film-poster.webp','caption':p.get('videoCaption','Drawing in motion.'),'title':'Drawing in motion'}]+videos
+ for video in videos:
+  content+=f'''<figure class="wide"><video class="project-video" controls playsinline preload="none" poster="{A(video['poster'])}" aria-label="{esc(video['title'],quote=True)}"><source src="{A(video['file'])}" type="video/mp4">Your browser does not support video. <a href="{A(video['file'])}">Open the film</a>.</video><figcaption>{esc(video['caption'])}</figcaption></figure>'''
  if 'reader'in p:
   r=p['reader'];pages=[A(f'{r["prefix"]}-{i:02d}.webp') for i in range(1,r['count']+1)]
   content+=f'''<div class="reader" data-reader data-pages='{json.dumps(pages)}' data-title="{esc(p['title'],quote=True)}" tabindex="0" aria-label="{esc(r['title'])}"><h2 style="font-size:40px;margin:35px 0 25px">{esc(r['title'])}</h2><div class="reader-toolbar"><button data-prev aria-label="Previous page">← Previous</button><span class="reader-progress" role="status" aria-live="polite">01 / {r['count']}</span><button data-next aria-label="Next page">Next →</button></div><img src="{pages[0]}" alt="{esc(p['title'])}, page 1" loading="lazy"><p class="reader-help">Use the buttons or the left and right arrow keys to turn the pages.</p></div>'''

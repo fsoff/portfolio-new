@@ -292,12 +292,12 @@
   },
   {
     "slug": "sketchbook",
-    "title": "Thinking on paper",
+    "title": "Sketchbook & animated sketches",
     "category": "Creative Design",
-    "kind": "Drawing · Sketchbook",
+    "kind": "Drawing · Sketchbook · Animation",
     "cover": "doodle-10.webp",
-    "description": "Drawing is a way of working things out. Figures, landscapes, visual notes and half-formed stories share these pages, connecting the more structured parts of my practice with observation and play.",
-    "note": "A selection of sketches and doodles. These drawings also connect the different areas of this portfolio.",
+    "description": "Drawing is a way of working things out. Figures, landscapes, visual notes and animated sketches connect observation, storytelling and play.",
+    "note": "A selection of drawings and animations, including social media communication for UNESCO-IOC and an animated video for the Aqua Festival.",
     "images": [
       [
         "doodle-10.webp",
@@ -328,8 +328,20 @@
         "Ideas in the margins."
       ]
     ],
-    "video": "drawing-film.mp4",
-    "videoCaption": "Animated video for the 2026 Aqua Festival, projected in Treviso (Italy)"
+    "videos": [
+      {
+        "file": "unesco-ioc-newsletter.mp4",
+        "poster": "unesco-ioc-newsletter-poster.webp",
+        "caption": "Animated sketch created for UNESCO-IOC’s social media to promote its newsletter.",
+        "title": "UNESCO-IOC newsletter animation"
+      },
+      {
+        "file": "drawing-film.mp4",
+        "poster": "film-poster.webp",
+        "caption": "Animated video for the 2026 Aqua Festival, projected in Treviso (Italy)",
+        "title": "Aqua Festival animation"
+      }
+    ]
   },
   {
     "slug": "sculpture",
