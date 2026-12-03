@@ -29,6 +29,8 @@ for n,p in enumerate(projects):
  category_label={'Creative Design':'Illustration, comics & drawings','Personal practice':'Sculpture'}.get(p['category'],p['category'])
  content=head(p['title'],p['description'])+f'''<main id="main"><section class="project-head wrap"><div class="breadcrumb"><a href="{category_url}">← {esc(category_label)}</a><span>{n+1:02d} / {len(projects):02d}</span></div><h1 class="reveal">{esc(p['title'])}</h1><div class="project-intro"><dl class="project-meta"><div><dt>Practice</dt><dd>{esc(p['kind'])}</dd></div></dl><div><p class="project-description reveal">{esc(p['description'])}</p><p class="project-note">{esc(p['note'])}</p>'''
 
+ if 'credit' in p:
+  content+=f'<a class="project-action" href="{esc(p["credit"]["url"],quote=True)}">{esc(p["credit"]["label"])}</a>'
  content+='</div></div></section><section class="project-gallery wrap" aria-label="Project images">'
  if p['slug']=='aquaculture':
   content += '<div class="embedded-project wide"><iframe src="https://fsoff.github.io/Aquaculture-fr/" title="Filière Aquacole: explore the stages of the aquaculture sector" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
@@ -38,6 +40,22 @@ for n,p in enumerate(projects):
   frames=[A(f'turntable-{i:02d}.webp') for i in range(1,17) if i != 12]
   content+=f'''<div class="turntable-section wide"><div class="turntable" data-turntable data-frames='{json.dumps(frames)}' data-cursor="Turn" tabindex="0" role="group" aria-label="Photographic sculpture turntable. Drag horizontally or use the arrow keys."><img src="{frames[0]}" alt="Clay sculpture, view 1 of {len(frames)}" draggable="false"></div><div class="turntable-controls"><button data-turn-prev aria-label="Previous sculpture view">←</button><label>Turn the sculpture<input type="range" min="0" max="{len(frames)-1}" value="0" step="1" data-turn-range aria-label="Sculpture viewing angle"></label><button data-turn-next aria-label="Next sculpture view">→</button><span data-turn-count role="status">01 / {len(frames)}</span></div><p class="viewer-hint">Drag horizontally to move through {len(frames)} studio photographs.</p></div>'''
 
+ if 'sections' in p:
+  content+='<nav class="project-section-nav wide" aria-label="Explore this project">'+''.join(f'<a href="#{esc(part["id"],quote=True)}">{esc(part["title"])}</a>' for part in p['sections'])+'</nav>'
+  for part in p['sections']:
+   content+=f'<section class="project-series wide" id="{esc(part["id"],quote=True)}"><header><h2>{esc(part["title"])}</h2><p>{esc(part["description"])}</p>'
+   if 'link' in part:content+=f'<a class="project-action" href="{esc(part["link"]["url"],quote=True)}">{esc(part["link"]["label"])}</a>'
+   content+='</header><div class="series-images">'
+   for item in part['images']:
+    file,cap=item[:2];cl=item[2] if len(item)>2 else ''
+    content+=f'<figure class="{cl}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="lazy"></button><figcaption>{esc(cap)}</figcaption></figure>'
+   content+='</div></section>'
+ if 'carousel' in p:
+  slides=p['carousel']
+  content+=f'<section class="art-carousel wide" data-art-carousel aria-label="Music-course illustrations" aria-roledescription="carousel"><div class="art-carousel-toolbar"><button type="button" data-art-prev>Previous</button><span data-art-count role="status" aria-live="polite">1 / {len(slides)}</span><button type="button" data-art-next>Next</button></div><div class="art-carousel-track" tabindex="0" aria-label="Illustrations. Swipe or use the arrow keys.">'
+  for i,(file,cap) in enumerate(slides):
+   content+=f'<figure class="art-slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(slides)}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="{"eager" if i==0 else "lazy"}"></button><figcaption>{esc(cap)}</figcaption></figure>'
+  content+='</div><p class="reader-help">Swipe, use the buttons or the left and right arrow keys. Select an illustration to enlarge it.</p></section>'
  for i,item in enumerate(p['images']):
   file,cap=item[:2];cl=item[2] if len(item)>2 else ''
   content+=f'<figure class="{cl}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="{"eager" if i==0 else "lazy"}"></button><figcaption>{esc(cap)}</figcaption></figure>'

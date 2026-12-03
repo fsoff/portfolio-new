@@ -1,7 +1,7 @@
 (()=>{
 const siteBase=new URL('.',document.currentScript.src);
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-if(!reduced.matches&&'IntersectionObserver'in window){document.documentElement.classList.add('motion-ready');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));}
+if(!reduced.matches&&'IntersectionObserver'in window){document.documentElement.classList.add('motion-ready');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));}
 const cursor=document.querySelector('.hand-cursor');
 if(cursor&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  const hand=new Image();hand.src=new URL('assets/hand-open.webp',siteBase).href;hand.onload=()=>document.body.classList.add('custom-cursor');
@@ -26,6 +26,13 @@ if(gallery){let startX=0,startScroll=0,dragging=false,moved=false;const prev=doc
  gallery.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);gallery.addEventListener('dragstart',e=>e.preventDefault());
  const move=d=>{moved=false;gallery.scrollBy({left:d*gallery.clientWidth*.75,behavior:reduced.matches?'instant':'smooth'})};prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));gallery.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});gallery.addEventListener('scroll',controls,{passive:true});window.addEventListener('resize',controls);controls();
 }
+document.querySelectorAll('[data-art-carousel]').forEach(root=>{
+ const track=root.querySelector('.art-carousel-track'),slides=[...track.children],prev=root.querySelector('[data-art-prev]'),next=root.querySelector('[data-art-next]'),count=root.querySelector('[data-art-count]');let active=0;
+ const update=()=>{const left=track.getBoundingClientRect().left;active=slides.reduce((best,slide,i)=>Math.abs(slide.getBoundingClientRect().left-left)<Math.abs(slides[best].getBoundingClientRect().left-left)?i:best,0);prev.disabled=active===0;next.disabled=active===slides.length-1;count.textContent=`${active+1} / ${slides.length}`;};
+ const show=i=>{i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:track.scrollLeft+slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left,behavior:reduced.matches?'instant':'smooth'});};
+ prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));track.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+ track.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?slides.length-1:active+(e.key==='ArrowRight'?1:-1));}});update();
+});
 const reader=document.querySelector('[data-reader]');
 if(reader){const pages=JSON.parse(reader.dataset.pages);let page=0;const img=reader.querySelector('img'),label=reader.querySelector('.reader-progress'),prev=reader.querySelector('[data-prev]'),next=reader.querySelector('[data-next]');function show(delta){page=Math.max(0,Math.min(pages.length-1,page+delta));img.src=pages[page];img.alt=`${reader.dataset.title}, page ${page+1}`;label.textContent=`${String(page+1).padStart(2,'0')} / ${pages.length}`;prev.disabled=page===0;next.disabled=page===pages.length-1;}prev.addEventListener('click',()=>show(-1));next.addEventListener('click',()=>show(1));reader.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(e.key==='ArrowLeft'?-1:1)}});show(0);}
 const dialog=document.querySelector('dialog.lightbox');if(dialog){document.querySelectorAll('.image-open').forEach(b=>b.addEventListener('click',()=>{const original=b.querySelector('img');dialog.querySelector('img').src=original.src;dialog.querySelector('img').alt=original.alt;dialog.querySelector('.lightbox-caption').textContent=original.alt;dialog.showModal();}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});}

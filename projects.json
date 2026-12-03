@@ -39,6 +39,91 @@
     ]
   },
   {
+    "slug": "msp-med",
+    "title": "MSP-MED",
+    "category": "Information Design",
+    "kind": "Information design · Ocean literacy · 2021–2022",
+    "cover": "msp-med-blueprint-turtle.webp",
+    "description": "Making maritime spatial planning and marine science easier to understand through explanatory graphics, a visual glossary and illustrated stories about Mediterranean biodiversity. Selected work from 2021–2022.",
+    "note": "Graphic contributions by Folco Soffietti within the MSP-MED communication team. Project visual identity developed by Bey Studio. The Blue (Eco) Print campaign was co-designed with IOC-UNESCO’s Venice Regional Bureau.",
+    "credit": {
+      "label": "MSP-MED on Instagram",
+      "url": "https://www.instagram.com/msp.med/"
+    },
+    "images": [],
+    "sections": [
+      {
+        "id": "animations",
+        "title": "Animations",
+        "description": "Motion graphics explain maritime spatial planning and the uses of the sea. These stills, extracted from the project’s communication report, show selected sequences.",
+        "images": [
+          [
+            "msp-med-animation-planning.webp",
+            "Selected stills from the Italian animation introducing maritime spatial planning.",
+            "wide"
+          ],
+          [
+            "msp-med-animation-sectors.webp",
+            "Selected animation stills presenting maritime activities.",
+            "wide"
+          ]
+        ],
+        "link": {
+          "label": "Visit the project’s Instagram for videos",
+          "url": "https://www.instagram.com/msp.med/"
+        }
+      },
+      {
+        "id": "glossary",
+        "title": "A visual glossary",
+        "description": "Short definitions paired with diagrams and illustrations introduce the language of maritime spatial planning, ocean literacy and marine science.",
+        "images": [
+          [
+            "msp-med-glossary-aquaculture.webp",
+            "Aquaculture — from the marine and maritime glossary."
+          ],
+          [
+            "msp-med-glossary-allocation.webp",
+            "Allocation — from the marine and maritime glossary."
+          ],
+          [
+            "msp-med-glossary-adaptive-planning.webp",
+            "Adaptive planning — from the marine and maritime glossary."
+          ],
+          [
+            "msp-med-glossary-bottom-up.webp",
+            "Bottom-up — from the marine and maritime glossary."
+          ],
+          [
+            "msp-med-glossary-cumulative-impacts.webp",
+            "Cumulative impacts — from the marine and maritime glossary."
+          ],
+          [
+            "msp-med-glossary-deep-sea.webp",
+            "Deep Sea — from the marine and maritime glossary."
+          ]
+        ]
+      },
+      {
+        "id": "blueprints",
+        "title": "Blue (Eco) Print",
+        "description": "Blueprint-inspired drawings explore endangered Mediterranean species through anatomy, distribution and human pressures. The campaign uses the idea of instructions for rebuilding a species to communicate what is at stake when biodiversity is lost.",
+        "images": [
+          [
+            "msp-med-blueprint-turtle.webp",
+            "Green turtle — anatomy, Mediterranean distribution, threats and protection measures.",
+            "wide"
+          ],
+          [
+            "msp-med-blueprint-seal.webp",
+            "Mediterranean monk seal — anatomy, Mediterranean distribution, threats and protection measures.",
+            "wide"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "slug": "mediterranean-in-numbers",
     "title": "A sea in numbers",
     "category": "Information Design",
@@ -233,6 +318,70 @@
       "count": 28,
       "title": "Read Plastissea"
     }
+  },
+  {
+    "slug": "maxime-nael",
+    "title": "Music, illustrated",
+    "category": "Creative Design",
+    "kind": "Illustration for children · Music · 2025",
+    "cover": "maxime-nael-01.webp",
+    "description": "Illustrations for children, created in 2025 for Maxime Nael’s music course.",
+    "note": "A series of twelve drawings bringing animal characters and music together. Original artwork in French.",
+    "credit": {
+      "label": "Maxime Nael on Instagram",
+      "url": "https://www.instagram.com/maxime_nael/"
+    },
+    "images": [],
+    "carousel": [
+      [
+        "maxime-nael-01.webp",
+        "Butterfly musician"
+      ],
+      [
+        "maxime-nael-02.webp",
+        "Tiger percussionist"
+      ],
+      [
+        "maxime-nael-03.webp",
+        "Musician playing a flute"
+      ],
+      [
+        "maxime-nael-04.webp",
+        "Giraffe musician"
+      ],
+      [
+        "maxime-nael-05.webp",
+        "Mouse musician"
+      ],
+      [
+        "maxime-nael-06.webp",
+        "Lions making music"
+      ],
+      [
+        "maxime-nael-07.webp",
+        "Insect musicians"
+      ],
+      [
+        "maxime-nael-08.webp",
+        "Shark musician"
+      ],
+      [
+        "maxime-nael-09.webp",
+        "Elephant musician"
+      ],
+      [
+        "maxime-nael-10.webp",
+        "Bird musician"
+      ],
+      [
+        "maxime-nael-11.webp",
+        "Rhinoceros musician"
+      ],
+      [
+        "maxime-nael-12.webp",
+        "Hippopotamus musician"
+      ]
+    ]
   },
   {
     "slug": "idee",
