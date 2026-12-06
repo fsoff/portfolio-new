@@ -39,6 +39,92 @@
     ]
   },
   {
+    "slug": "mediterranean-in-numbers",
+    "title": "A sea in numbers",
+    "category": "Information Design",
+    "kind": "Data visualisation · Infographics",
+    "cover": "numbers-01.webp",
+    "description": "Giving marine statistics a tangible form. A series of infographics makes the scale of aquaculture, small-scale fisheries, marine energy and nature protection visible.",
+    "note": "The figures and their sources remain part of each original graphic. These are a record of the data used in the project, rather than a live statistical dashboard.",
+    "images": [
+      [
+        "numbers-01.webp",
+        "Aquaculture production in the Mediterranean."
+      ],
+      [
+        "numbers-02.webp",
+        "Small-scale fisheries in the Mediterranean and Black Sea."
+      ],
+      [
+        "numbers-03.webp",
+        "Marine renewable energy."
+      ],
+      [
+        "numbers-04.webp",
+        "Nature protection in the Mediterranean."
+      ]
+    ]
+  },
+  {
+    "slug": "msp-green",
+    "title": "Communicating the Maritime Green Deal",
+    "short": "MSP–GREEN",
+    "category": "Information Design",
+    "kind": "Editorial design · Policy communication",
+    "cover": "communicating-01.webp",
+    "description": "Making the connections between marine planning and the European Green Deal easier to follow. Editorial design and infographics turn policy relationships into a visual companion for practitioners, decision-makers and sustainability communicators.",
+    "note": "Report by Annija Danenberga and Folco Soffietti, developed within MSP-GREEN. Infographics by Folco Soffietti; photographs by Annija Danenberga. The selection also includes visual summaries of Green Deal components in maritime spatial plans.",
+    "images": [
+      [
+        "communicating-01.webp",
+        "Communicating the Maritime Green Deal: cover."
+      ],
+      [
+        "research-08.webp",
+        "Comparing Green Deal policies and maritime spatial plans."
+      ],
+      [
+        "research-09.webp",
+        "A visual synthesis of opportunities and challenges."
+      ],
+      [
+        "communicating-06.webp",
+        "A spread from the communication companion."
+      ],
+      [
+        "communicating-10.webp",
+        "Policy communication through editorial design."
+      ]
+    ]
+  },
+  {
+    "slug": "crossgov",
+    "title": "CROSSGOV",
+    "category": "Information Design",
+    "kind": "Information design · Research communication",
+    "cover": "research-05.webp",
+    "description": "A visual account of how science, policy and society connect. Diagrams and illustrated interfaces organise a complex research methodology into relationships, steps and examples that readers can navigate.",
+    "note": "Selected graphics from the CROSSGOV Science–Policy–Society Interfaces work. The material presents the analytical framework alongside examples from marine policy contexts.",
+    "images": [
+      [
+        "research-05.webp",
+        "Introducing Science–Policy–Society Interfaces."
+      ],
+      [
+        "research-06.webp",
+        "The analytical methodology and its main components."
+      ],
+      [
+        "research-07.webp",
+        "A selection of case-study findings."
+      ],
+      [
+        "research-04.webp",
+        "Mapping relationships in the Northern Adriatic."
+      ]
+    ]
+  },
+  {
     "slug": "msp-med",
     "title": "MSP-MED",
     "category": "Information Design",
@@ -124,89 +210,43 @@
     ]
   },
   {
-    "slug": "mediterranean-in-numbers",
-    "title": "A sea in numbers",
+    "slug": "spatial-data-made-narrative",
+    "title": "Spatial data made narrative",
     "category": "Information Design",
-    "kind": "Data visualisation · Infographics",
-    "cover": "numbers-01.webp",
-    "description": "Giving marine statistics a tangible form. A series of infographics makes the scale of aquaculture, small-scale fisheries, marine energy and nature protection visible.",
-    "note": "The figures and their sources remain part of each original graphic. These are a record of the data used in the project, rather than a live statistical dashboard.",
-    "images": [
-      [
-        "numbers-01.webp",
-        "Aquaculture production in the Mediterranean."
-      ],
-      [
-        "numbers-02.webp",
-        "Small-scale fisheries in the Mediterranean and Black Sea."
-      ],
-      [
-        "numbers-03.webp",
-        "Marine renewable energy."
-      ],
-      [
-        "numbers-04.webp",
-        "Nature protection in the Mediterranean."
-      ]
-    ]
-  },
-  {
-    "slug": "msp-green",
-    "title": "Communicating the Maritime Green Deal",
-    "short": "MSP–GREEN",
-    "category": "Information Design",
-    "kind": "Editorial design · Policy communication",
-    "cover": "communicating-01.webp",
-    "description": "Making the connections between marine planning and the European Green Deal easier to follow. Editorial design and infographics turn policy relationships into a visual companion for practitioners, decision-makers and sustainability communicators.",
-    "note": "Report by Annija Danenberga and Folco Soffietti, developed within MSP-GREEN. Infographics by Folco Soffietti; photographs by Annija Danenberga. The selection also includes visual summaries of Green Deal components in maritime spatial plans.",
-    "images": [
-      [
-        "communicating-01.webp",
-        "Communicating the Maritime Green Deal: cover."
-      ],
-      [
-        "research-08.webp",
-        "Comparing Green Deal policies and maritime spatial plans."
-      ],
-      [
-        "research-09.webp",
-        "A visual synthesis of opportunities and challenges."
-      ],
-      [
-        "communicating-06.webp",
-        "A spread from the communication companion."
-      ],
-      [
-        "communicating-10.webp",
-        "Policy communication through editorial design."
-      ]
-    ]
-  },
-  {
-    "slug": "crossgov",
-    "title": "CROSSGOV",
-    "category": "Information Design",
-    "kind": "Information design · Research communication",
-    "cover": "research-05.webp",
-    "description": "A visual account of how science, policy and society connect. Diagrams and illustrated interfaces organise a complex research methodology into relationships, steps and examples that readers can navigate.",
-    "note": "Selected graphics from the CROSSGOV Science–Policy–Society Interfaces work. The material presents the analytical framework alongside examples from marine policy contexts.",
-    "images": [
-      [
-        "research-05.webp",
-        "Introducing Science–Policy–Society Interfaces."
-      ],
-      [
-        "research-06.webp",
-        "The analytical methodology and its main components."
-      ],
-      [
-        "research-07.webp",
-        "A selection of case-study findings."
-      ],
-      [
-        "research-04.webp",
-        "Mapping relationships in the Northern Adriatic."
-      ]
+    "kind": "Interactive cartography · StoryMaps",
+    "cover": "storymap-italian-msp.webp",
+    "description": "Maps become more meaningful when their data can be followed as a story. These interactive narratives connect places, ecosystems and human activities through cartography, explanatory graphics and a guided reading experience.",
+    "note": "Four published StoryMaps, presented with their original cover artwork. Open a story to explore its interactive maps and full narrative.",
+    "images": [],
+    "stories": [
+      {
+        "title": "Adriatico protetto: strategia POSEIDONE",
+        "language": "Italian",
+        "description": "A cross-border perspective on protecting the Upper Adriatic. Maps and narrative connect marine protected areas, coastal habitats and ecological corridors between Italy and Slovenia, outlining opportunities for a coordinated conservation network.",
+        "cover": "storymap-poseidone.webp",
+        "url": "https://storymaps.arcgis.com/stories/cbee588e0caa4d2cb5992739d51fa87a"
+      },
+      {
+        "title": "The Italian Maritime Spatial Plans",
+        "language": "English",
+        "description": "An introduction to Italy’s vision for the sea: how the plans were developed, what they aim to achieve, and how planning units, maritime uses and management measures fit together. Interactive maps make the planning framework easier to explore.",
+        "cover": "storymap-italian-msp.webp",
+        "url": "https://storymaps.arcgis.com/stories/2ae3d76372b14df19629fbcea3071627"
+      },
+      {
+        "title": "CAMP Otranto",
+        "language": "English",
+        "description": "A spatial narrative of the Strait of Otranto, connecting environmental conservation and maritime activities across Italy and Albania. It presents data and recommendations from the 2023 feasibility study for area-based management tools.",
+        "cover": "storymap-otranto.webp",
+        "url": "https://storymaps.arcgis.com/stories/375a55178f444fafbff1df5731847e21"
+      },
+      {
+        "title": "L’Aquaculture marine",
+        "language": "French",
+        "description": "A guide to marine aquaculture in France, combining explanations of the sector with geographic data, key figures and practical resources. The story connects production, environmental conditions and tools supporting sustainable development.",
+        "cover": "storymap-aquaculture-france.webp",
+        "url": "https://geolittoral-data.cerema.fr/portal/apps/storymaps/stories/bded124fb236472bbc499d197132e3dd"
+      }
     ]
   },
   {

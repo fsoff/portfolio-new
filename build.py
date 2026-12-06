@@ -40,6 +40,11 @@ for n,p in enumerate(projects):
   frames=[A(f'turntable-{i:02d}.webp') for i in range(1,17) if i != 12]
   content+=f'''<div class="turntable-section wide"><div class="turntable" data-turntable data-frames='{json.dumps(frames)}' data-cursor="Turn" tabindex="0" role="group" aria-label="Photographic sculpture turntable. Drag horizontally or use the arrow keys."><img src="{frames[0]}" alt="Clay sculpture, view 1 of {len(frames)}" draggable="false"></div><div class="turntable-controls"><button data-turn-prev aria-label="Previous sculpture view">←</button><label>Turn the sculpture<input type="range" min="0" max="{len(frames)-1}" value="0" step="1" data-turn-range aria-label="Sculpture viewing angle"></label><button data-turn-next aria-label="Next sculpture view">→</button><span data-turn-count role="status">01 / {len(frames)}</span></div><p class="viewer-hint">Drag horizontally to move through {len(frames)} studio photographs.</p></div>'''
 
+ if 'stories' in p:
+  content+='<div class="story-mosaic wide">'
+  for story in p['stories']:
+   content+=f'<article class="story-tile"><a class="story-cover" href="{esc(story["url"],quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="Open {esc(story["title"],quote=True)} (new tab)" data-cursor="Explore"><img src="{A(story["cover"])}" alt="Original cover of {esc(story["title"],quote=True)}" loading="lazy"></a><div class="story-copy"><p class="eyebrow">StoryMap · {esc(story["language"])}</p><h2><a href="{esc(story["url"],quote=True)}" target="_blank" rel="noopener noreferrer">{esc(story["title"])}</a></h2><p>{esc(story["description"])}</p><a class="collection-link" href="{esc(story["url"],quote=True)}" target="_blank" rel="noopener noreferrer">Explore the StoryMap <span class="story-new-tab">(new tab)</span></a></div></article>'
+  content+='</div>'
  if 'sections' in p:
   content+='<nav class="project-section-nav wide" aria-label="Explore this project">'+''.join(f'<a href="#{esc(part["id"],quote=True)}">{esc(part["title"])}</a>' for part in p['sections'])+'</nav>'
   for part in p['sections']:
