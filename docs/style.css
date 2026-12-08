@@ -42,3 +42,5 @@ body:has(dialog[open]),body:has(dialog[open]) button{cursor:auto!important}body:
 .linkedin-link:hover{background:#bc461d12}
 .linkedin-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .linkedin-link svg{display:block}
+
+.project-group-heading{font-size:clamp(26px,3vw,40px);margin:38px 0 12px}.model-viewer{background:#000}
