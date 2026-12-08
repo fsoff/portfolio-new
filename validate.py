@@ -2,7 +2,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import json
-root=Path(__file__).parent/'docs';errors=[];count=0
+root=Path(__file__).parent/'dist';errors=[];count=0
 class Doc(HTMLParser):
  def __init__(self):super().__init__();self.links=[];self.ids=[];self.h1=0
  def handle_starttag(self,tag,attrs):
