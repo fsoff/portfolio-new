@@ -481,12 +481,12 @@
   },
   {
     "slug": "sketchbook",
-    "title": "Sketchbook & animated sketches",
+    "title": "Illustration, Animation and Sketches",
     "category": "Creative Design",
-    "kind": "Drawing · Sketchbook · Animation",
-    "cover": "doodle-10.webp",
-    "description": "Drawing is a way of working things out. Figures, landscapes, visual notes and animated sketches connect observation, storytelling and play.",
-    "note": "A selection of drawings and animations, including social media communication for UNESCO-IOC and an animated video for the Aqua Festival.",
+    "kind": "Illustration · Animation · Sketches",
+    "cover": "primo-caffe.webp",
+    "description": "Illustrations, animations and sketches connect observation, storytelling and play.",
+    "note": "Il primo caffè della giornata was exhibited during Bologna Antifascista 2026. The animations include social media communication for UNESCO-IOC and a video for the Aqua Festival.",
     "images": [
       [
         "doodle-10.webp",
@@ -530,6 +530,13 @@
         "caption": "Animated video for the 2026 Aqua Festival, projected in Treviso (Italy)",
         "title": "Aqua Festival animation"
       }
+    ],
+    "illustrations": [
+      [
+        "primo-caffe.webp",
+        "Il primo caffè della giornata. Exhibited during Bologna Antifascista 2026.",
+        "wide"
+      ]
     ]
   },
   {
@@ -541,11 +548,11 @@
     "cover": "diana-4.webp",
     "dark": true,
     "description": "A space to keep learning with my hands. Working with volume, posture and surface gives me another way to look closely, moving between observation, physical materials and digital studies.",
-    "note": "The selected works include Gandhi (2018, plaster and glasses), Young Athlete / Marco (2022, plaster), Marching Clown (2024, wax and wood) and Resting Diana / Maria (2026, clay and 3D render).",
+    "note": "The selected works include Gandhi (2018, plaster and glasses), Young Athlete / Marco (2022, plaster), Marching Clown (2024, wax and wood) and Resting Diana / Maria (2026, clay and 3D render, from a workshop with Poppy Field).",
     "images": [
       [
         "diana-4.webp",
-        "Resting Diana (Maria), 2026. Digital study.",
+        "Resting Diana / Maria (2026, clay and 3D render, from a workshop with Poppy Field).",
         "black"
       ],
       [
@@ -571,22 +578,12 @@
         "sculpture-3-1.webp",
         "Marching Clown, 2024. Wax and wood.",
         "black"
-      ]
-    ]
-  },
-  {
-    "slug": "clay-study",
-    "title": "A study in clay",
-    "category": "Personal practice",
-    "kind": "Sculpture · Work in progress",
-    "cover": "clay-study-3.webp",
-    "description": "A figure studied through weight, gesture and balance. These studio photographs record a work in progress and the physical process of building a form.",
-    "note": "Original photographs from the studio. The support structure remains visible as part of the working process.",
-    "images": [
+      ],
       [
         "posture-study.webp",
-        "Posture study, rotated 90° clockwise."
+        "Posture study."
       ]
-    ]
+    ],
+    "studioCredit": "Original photographs from the studio at Alexandra Slava’s."
   }
 ]

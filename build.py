@@ -35,8 +35,11 @@ for n,p in enumerate(projects):
  if p['slug']=='aquaculture':
   content += '<div class="embedded-project wide"><iframe src="https://fsoff.github.io/Aquaculture-fr/" title="Filière Aquacole: explore the stages of the aquaculture sector" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
  if p['slug']=='sculpture':
-  content += '<div class="model-section wide"><h2>Resting Diana <em>(Maria)</em></h2><div class="model-viewer" data-model-viewer data-cursor="Rotate" tabindex="0" role="group" aria-label="Interactive sculpture. Use arrow keys to rotate and plus or minus to zoom."><img class="model-fallback" src="/assets/diana-4.webp" alt="Resting Diana, static view"><p class="model-status" role="status">Loading the sculpture…</p></div><div class="model-controls"><button data-model-left aria-label="Rotate sculpture left">← Rotate</button><button data-model-right aria-label="Rotate sculpture right">Rotate →</button><button data-model-zoom-in aria-label="Zoom in">+</button><button data-model-zoom-out aria-label="Zoom out">−</button><button data-model-reset>Reset view ↺</button></div><p class="viewer-hint">Drag to turn. Scroll or pinch to zoom. You can also use the buttons or keyboard.</p></div><script type="module" src="/sculpture.js"></script>'
- if p['slug']=='clay-study':
+  content += '<div class="model-section wide"><h2>Resting Diana <em>(Maria)</em></h2><div class="model-viewer" data-model-viewer data-model="diana.obj" data-model-title="Resting Diana" data-cursor="Rotate" tabindex="0" role="group" aria-label="Interactive sculpture. Use arrow keys to rotate and plus or minus to zoom."><img class="model-fallback" src="/assets/diana-4.webp" alt="Resting Diana, static view"><p class="model-status" role="status">Loading the sculpture…</p></div><div class="model-controls"><button data-model-left aria-label="Rotate sculpture left">← Rotate</button><button data-model-right aria-label="Rotate sculpture right">Rotate →</button><button data-model-zoom-in aria-label="Zoom in">+</button><button data-model-zoom-out aria-label="Zoom out">−</button><button data-model-reset>Reset view ↺</button></div><p class="viewer-hint">Drag to turn. Scroll or pinch to zoom. You can also use the buttons or keyboard.</p></div><script type="module" src="/sculpture.js"></script>'
+ if p['slug']=='sculpture':
+  content+='<div class="model-section wide"><h2 id="clay-study">A study in clay</h2><div class="model-viewer" data-model-viewer data-model="statuette-textured.glb" data-model-title="A study in clay" data-cursor="Rotate" tabindex="0" role="group" aria-label="Interactive clay sculpture. Use arrow keys to rotate, plus or minus to zoom, and Home to reset."><img class="model-fallback" src="/assets/clay-study-3.webp" alt="Clay sculpture, static studio view"><p class="model-status" role="status">Loading the sculpture…</p></div><div class="model-controls"><button data-model-left>Rotate left</button><button data-model-right>Rotate right</button><button data-model-zoom-in>Zoom in</button><button data-model-zoom-out>Zoom out</button><button data-model-reset>Reset view</button></div><p class="viewer-hint">Drag to turn. Pinch or scroll to zoom. Buttons and keyboard controls are also available.</p></div>'
+ if p['slug']=='sculpture':
+  content+=f'<p class="wide">{esc(p["studioCredit"])}</p>'
   frames=[A(f'turntable-{i:02d}.webp') for i in range(1,17) if i != 12]
   content+=f'''<div class="turntable-section wide"><div class="turntable" data-turntable data-frames='{json.dumps(frames)}' data-cursor="Turn" tabindex="0" role="group" aria-label="Photographic sculpture turntable. Drag horizontally or use the arrow keys."><img src="{frames[0]}" alt="Clay sculpture, view 1 of {len(frames)}" draggable="false"></div><div class="turntable-controls"><button data-turn-prev aria-label="Previous sculpture view">←</button><label>Turn the sculpture<input type="range" min="0" max="{len(frames)-1}" value="0" step="1" data-turn-range aria-label="Sculpture viewing angle"></label><button data-turn-next aria-label="Next sculpture view">→</button><span data-turn-count role="status">01 / {len(frames)}</span></div><p class="viewer-hint">Drag horizontally to move through {len(frames)} studio photographs.</p></div>'''
 
@@ -61,19 +64,26 @@ for n,p in enumerate(projects):
   for i,(file,cap) in enumerate(slides):
    content+=f'<figure class="art-slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(slides)}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="{"eager" if i==0 else "lazy"}"></button><figcaption>{esc(cap)}</figcaption></figure>'
   content+='</div><p class="reader-help">Swipe, use the buttons or the left and right arrow keys. Select an illustration to enlarge it.</p></section>'
- for i,item in enumerate(p['images']):
-  file,cap=item[:2];cl=item[2] if len(item)>2 else ''
-  content+=f'<figure class="{cl}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="{"eager" if i==0 else "lazy"}"></button><figcaption>{esc(cap)}</figcaption></figure>'
+ if p['slug']=='sketchbook':
+  content+='<h2 class="project-group-heading wide">Illustration</h2>'
+  for file,cap,cl in p.get('illustrations',[]):
+   content+=f'<figure class="{cl}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="eager"></button><figcaption>{esc(cap)}</figcaption></figure>'
+  content+='<h2 class="project-group-heading wide">Animation</h2>'
  videos=p.get('videos',[])
  if 'video' in p:videos=[{'file':p['video'],'poster':'film-poster.webp','caption':p.get('videoCaption','Drawing in motion.'),'title':'Drawing in motion'}]+videos
  for video in videos:
   content+=f'''<figure class="wide"><video class="project-video" controls playsinline preload="none" poster="{A(video['poster'])}" aria-label="{esc(video['title'],quote=True)}"><source src="{A(video['file'])}" type="video/mp4">Your browser does not support video. <a href="{A(video['file'])}">Open the film</a>.</video><figcaption>{esc(video['caption'])}</figcaption></figure>'''
+ if p['slug']=='sketchbook':content+='<h2 class="project-group-heading wide">Sketches</h2>'
+ for i,item in enumerate(p['images']):
+  file,cap=item[:2];cl=item[2] if len(item)>2 else ''
+  content+=f'<figure class="{cl}"><button class="image-open" aria-label="Enlarge: {esc(cap,quote=True)}" data-cursor="Enlarge"><img src="{A(file)}" alt="{esc(cap,quote=True)}" loading="{"eager" if i==0 else "lazy"}"></button><figcaption>{esc(cap)}</figcaption></figure>'
  if 'reader'in p:
   r=p['reader'];pages=[A(f'{r["prefix"]}-{i:02d}.webp') for i in range(1,r['count']+1)]
   content+=f'''<div class="reader" data-reader data-pages='{json.dumps(pages)}' data-title="{esc(p['title'],quote=True)}" tabindex="0" aria-label="{esc(r['title'])}"><h2 style="font-size:40px;margin:35px 0 25px">{esc(r['title'])}</h2><div class="reader-toolbar"><button data-prev aria-label="Previous page">← Previous</button><span class="reader-progress" role="status" aria-live="polite">01 / {r['count']}</span><button data-next aria-label="Next page">Next →</button></div><img src="{pages[0]}" alt="{esc(p['title'])}, page 1" loading="lazy"><p class="reader-help">Use the buttons or the left and right arrow keys to turn the pages.</p></div>'''
  group=[item for item in projects if item['category']==p['category']]
  np=group[(group.index(p)+1)%len(group)]
- content+=f'</section><section class="next-project wrap"><p class="eyebrow">Keep exploring / {esc(np["category"])}</p><a href="{url(np)}">{esc(np["title"])}</a></section></main><dialog class="lightbox" aria-label="Enlarged artwork"><button class="close-lightbox" autofocus>Close ×</button><img alt=""><p class="lightbox-caption"></p></dialog>'+foot()
+ if len(group)==1:np={'category':'All work','title':'Explore the portfolio','slug':''}
+ content+=f'</section><section class="next-project wrap"><p class="eyebrow">Keep exploring / {esc(np["category"])}</p><a href="{url(np) if np["slug"] else "/#work"}">{esc(np["title"])}</a></section></main><dialog class="lightbox" aria-label="Enlarged artwork"><button class="close-lightbox" autofocus>Close ×</button><img alt=""><p class="lightbox-caption"></p></dialog>'+foot()
  folder=OUT/'work'/p['slug'];folder.mkdir(parents=True,exist_ok=True);(folder/'index.html').write_text(content)
 (OUT/'404.html').write_text(head('Page not found','Return to the portfolio of Folco Soffietti.')+'<main class="notfound" id="main"><p class="eyebrow">404</p><h1>A loose page.</h1><p>This page could not be found.</p><a class="project-action" href="/">Return to the portfolio →</a></main>'+foot())
 print('Built home,',len(projects),'project pages and 404.')
@@ -98,6 +108,10 @@ for route,title,heading,category,intro in collections:
 # Keep the old short URL working while opening the requested sculpture page directly.
 folder=OUT/'sculpture';folder.mkdir(parents=True,exist_ok=True)
 (folder/'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=https://fsoff.github.io/portfolio-new/work/sculpture/"><title>Sculpture — Folco Soffietti</title></head><body><h1>Sculpture</h1><p><a href="https://fsoff.github.io/portfolio-new/work/sculpture/">Open the sculpture portfolio</a></p></body></html>')
+
+# Preserve old links while maintaining one sculpture page.
+folder=OUT/'work'/'clay-study';folder.mkdir(parents=True,exist_ok=True)
+(folder/'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../sculpture/#clay-study"><title>Sculpture — Folco Soffietti</title></head><body><h1>Sculpture</h1><p><a href="../sculpture/#clay-study">Open the sculpture portfolio</a></p></body></html>')
 
 # Keep assets and navigation portable for GitHub Pages project repositories.
 import re
